@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'reactflow/dist/style.css';
+
+:root {
+  /* Mindify Palette - Light Mode Default */
+  --bg-color: #f9f9f9;
+  --bg-dots: rgba(0, 0, 0, 0.1);
+  --surface: #ffffff;
+  --surface-border: #e5e5e5;
+  --text-primary: #121212;
+  --text-secondary: #666666;
+  --accent-color: #2563eb;
+  --node-bg: rgba(255, 255, 255, 0.9);
+  --node-border: rgba(37, 99, 235, 0.4);
+  
+  --font-sans: 'Inter', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Mindify Palette - Matte Dark Mode */
+    --bg-color: #121212;
+    --bg-dots: rgba(255, 255, 255, 0.05);
+    --surface: #1e1e1e;
+    --surface-border: #333333;
+    --text-primary: #f9f9f9;
+    --text-secondary: #a3a3a3;
+    --accent-color: #60a5fa;
+    --node-bg: rgba(30, 30, 30, 0.9);
+    --node-border: rgba(96, 165, 250, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html, #root {
+  font-family: var(--font-sans);
+  background: var(--bg-color);
+  color: var(--text-primary);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* React Flow Customizations */
+.react-flow__bg {
+  background-color: var(--bg-color);
+}
+
+.react-flow__controls-button {
+  background: var(--surface) !important;
+  border-color: var(--surface-border) !important;
+  fill: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.react-flow__panel {
+  color: var(--text-primary);
+}
+
+/* Custom Node styling */
+.custom-node {
+  background: var(--node-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 16px;
+  width: 280px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.custom-node:hover {
+  border-color: var(--node-border);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+}
+
+.custom-node.selected {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color), 0 10px 30px rgba(56, 189, 248, 0.2);
+}
+
+.custom-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.custom-node-content {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.custom-node-content textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  resize: none;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+.custom-node-content textarea::placeholder {
+  color: #475569;
+}
+
+/* Sidebar / Menu */
+.sidebar {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-icon:hover {
+  background: #334155;
+  transform: translateY(-2px);
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  -webkit-app-region: drag; /* Electron drag region */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+  z-index: 100;
+}
